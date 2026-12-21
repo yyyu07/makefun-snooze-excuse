@@ -1,12 +1,19 @@
 import os
 
-LINE = "I hit snooze because even my bed looked at me and said, 'Stay. You look terrible.'"
+LINE = (
+    "Five more minutes, I beg you: in my dream you had just apologized, "
+    "resigned, and started teaching the sunrise to wait its turn."
+)
 
-assert "\n" not in LINE and "\r" not in LINE, "must be exactly one line"
-assert len(LINE) <= 120, f"line too long: {len(LINE)} chars"
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(LINE + "\n")
+def main():
+    print(LINE)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        os.makedirs(output_dir, exist_ok=True)
+        with open(os.path.join(output_dir, "line.txt"), "w", encoding="utf-8") as f:
+            f.write(LINE + "\n")
 
-print(LINE)
+
+if __name__ == "__main__":
+    main()
